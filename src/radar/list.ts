@@ -11,5 +11,5 @@ export function parseList(xml: string): RadarFile[] {
 }
 export async function listRadar(now: number, backMin: number): Promise<RadarFile[]> {
   const parts = await Promise.all(listUrls(now - backMin * 60_000, now).map(async (u) => { const r = await fetch(u, { signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error('Radar list ' + r.status); return parseList(await r.text()); }));
-  return parts.flat().sort((a, b) => a.validAt - b.validAt);
+  return parts.flat().filter((f) => f.validAt <= now + 60_000).sort((a, b) => a.validAt - b.validAt);
 }

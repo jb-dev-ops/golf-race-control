@@ -20,6 +20,13 @@ describe('statement', () => {
     expect(statement(rows(0.03), dry, undefined, tee).big).toBe('No forecast');
     expect(statement(rows(0, 0, 0), dry, undefined, tee + 256 * MIN).big).toBe('Round over');
   });
+  it('counts down approaching rain, but never over rain that is falling', () => {
+    const a = { from: tee, to: tee + 16 * MIN }, b = { from: tee + 4 * MIN, to: tee + 20 * MIN }, none = rows(0, 0, 0, 0, 0);
+    expect(statement(none, dry, undefined, tee, a).big).toBe('Rain within 16 min');
+    expect(statement(none, dry, undefined, tee, b).big).toBe('Rain in 4–20 min');
+    expect(statement(none, radarNow(1, tee, tee), undefined, tee, a).big).toBe('Rain now');
+  });
+  it('shows the round outlook, not the current sky, the night before', () => expect(statement(rows(0, 0, 0, 0, 0), radarNow(1, tee - 600 * MIN, tee - 600 * MIN), undefined, tee - 600 * MIN).big).toBe('Dry round'));
   it('counts wet minutes', () => { expect(wetMinutes(rows(0.03, 0.03, 0.03))).toBe(255); expect(wetMinutes(rows(0, 0, 0))).toBe(0); expect(wetMinutes(rows(0.03))).toBeUndefined(); });
 });
 it('wind is relative to the hole', () => { expect(windOnHole(20, 180, 180).head).toBeCloseTo(20); expect(windOnHole(20, 180, 0).head).toBeCloseTo(-20); expect(Math.abs(windOnHole(20, 90, 0).cross)).toBeCloseTo(20); });

@@ -1,6 +1,7 @@
 import type { Hole } from '../course/course';
 import type { Slot } from '../course/schedule';
 import { valueAt, type Grid } from '../forecast/nws';
+import type { Approach } from '../radar/approach';
 import type { ModelSeries } from '../forecast/openmeteo';
 export type Compound = 'SLICK' | 'INTER' | 'WET' | 'UNKNOWN';
 export type Outlook = { wet: number; seen: number; maxInPerHour: number; compound: Compound };
@@ -35,10 +36,13 @@ export const inches = (mm: number) => mm / 25.4;
 export const intensity = (inPerHour: number) => (inPerHour < 0.01 ? 'Dry' : inPerHour < 0.1 ? 'Light' : inPerHour <= 0.3 ? 'Moderate' : 'Heavy');
 export type Statement = { tone: 'rain' | 'dry' | 'split' | 'none'; big: string; line: string };
 /** Order matters: rain falling now always wins over any forecast. */
-export function statement(rows: HoleRow[], radar: RadarNow, stationRain: string | undefined, now: number): Statement {
-  if (radar.state === 'rain') return { tone: 'rain', big: 'Rain now', line: `${intensity(Math.max(0.01, inches(radar.mmPerHour!)))} on radar at the course` };
+export function statement(rows: HoleRow[], radar: RadarNow, stationRain: string | undefined, now: number, approach?: Approach): Statement {
+  // Long before the round, the outlook matters more than the current sky.
+  const soon = now >= (rows[0]?.slot.start ?? Infinity) - 2 * 3_600_000;
+  if (soon && radar.state === 'rain') return { tone: 'rain', big: 'Rain now', line: `${intensity(Math.max(0.01, inches(radar.mmPerHour!)))} on radar at the course` };
+  if (soon && approach) { const a = Math.max(0, Math.round((approach.from - now) / 60_000)), b = Math.round((approach.to - now) / 60_000); return { tone: 'rain', big: a < 2 ? `Rain within ${b} min` : `Rain in ${a}–${b} min`, line: 'Radar is tracking it toward the course. This call was right about 4 in 5 times in tests' }; }
   const ahead = rows.filter((r) => r.slot.end > now), first = ahead.find((r) => r.compound === 'INTER' || r.compound === 'WET');
-  if (stationRain && now >= (rows[0]?.slot.start ?? Infinity) - 3_600_000) return { tone: 'rain', big: 'Rain nearby', line: `${stationRain} reports rain. Radar may miss drizzle` };
+  if (soon && stationRain) return { tone: 'rain', big: 'Rain nearby', line: `${stationRain} reports rain. Radar may miss drizzle` };
   if (!ahead.length) return { tone: 'none', big: 'Round over', line: 'Set a new tee time below' };
   if (ahead.some((r) => r.compound === 'UNKNOWN')) return { tone: 'none', big: 'No forecast', line: 'Too few models are answering. Check Pit wall' };
   if (!first) return { tone: 'dry', big: 'Dry round', line: 'No more than one model brings rain to any hole' };

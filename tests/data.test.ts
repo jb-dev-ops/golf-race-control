@@ -4,7 +4,7 @@ import { course } from '../src/course/course';
 import { buildSlots, MIN, nextTee, zonedTime } from '../src/course/schedule';
 import { cellOf, decodeMrms, rateAt } from '../src/radar/grib2';
 import { listUrls, parseList } from '../src/radar/list';
-import { parseAlerts, parseGrid, parseObs, parseSpan, valueAt } from '../src/forecast/nws';
+import { parseAlerts, parseGauges, parseGrid, parseObs, parseSpan, valueAt } from '../src/forecast/nws';
 import { parseOpenMeteo } from '../src/forecast/openmeteo';
 const read = (f: string) => fs.readFileSync(new URL('./fixtures/' + f, import.meta.url));
 const json = (f: string) => JSON.parse(read(f).toString());
@@ -81,5 +81,12 @@ describe('forecast', () => {
     expect(m[0].steps[0]).toEqual({ start: (t - 900) * 1000, end: t * 1000, inPerHour: 0.04 });
     expect(m[1].steps[0].inPerHour).toBeCloseTo(0.01);
     expect(parseOpenMeteo(json('fx_om.json'))).toHaveLength(5);
+  });
+  it('reads gauge totals and when they last rose', () => {
+    const row = (d: string, t: string, v: string) => `.A PVLC1 ${d} PS DH${t} /PCIRR ${v}:\n`, one = (x: string) => parseGauges({ productText: x }, ['PVLC1', 'NONE1']);
+    expect(one(row('261230', '070056', '6.41') + row('261230', '071512', '6.45') + row('261230', '080056', '6.45'))).toEqual([{ id: 'PVLC1', at: Date.UTC(2026, 11, 30, 16, 0, 56), total: 6.45, lastRain: Date.UTC(2026, 11, 30, 15, 15, 12), recentIn: expect.closeTo(0.04) }]);
+    expect(one(row('261230', '070056', '6.41') + row('261230', '080056', '0.00'))[0]).toMatchObject({ recentIn: 0, lastRain: undefined });
+    expect(one('')).toEqual([]);
+    expect(parseGauges(json('fx_rr2.json'), ['PVLC1', 'RLHC1'])).toHaveLength(2);
   });
 });

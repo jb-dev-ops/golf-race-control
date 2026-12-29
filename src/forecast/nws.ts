@@ -28,3 +28,18 @@ export const valueAt = (ps: Period[], t: number) => ps.find((p) => t >= p.start 
 export const loadGrid = async (g: string) => parseGrid(await get('gridpoints/' + g));
 export const loadAlerts = async (lat: number, lon: number) => parseAlerts(await get(`alerts/active?point=${lat},${lon}`));
 export const loadObs = async (id: string) => parseObs(id, await get(`stations/${id}/observations/latest`));
+
+export type Gauge = { id: string; at: number; total: number; lastRain?: number; recentIn: number };
+/** Reads running rain totals from an NWS gauge bulletin. Rows are ".A ID YYMMDD PS DHhhmmss /PCIRR total:". P or PS is Pacific standard time, used all year. */
+export function parseGauges(j: { productText: string }, ids: string[]): Gauge[] {
+  const rows = [...j.productText.matchAll(/^\.A (\w+) (\d\d)(\d\d)(\d\d) PS DH(\d\d)(\d\d)(\d\d)? \/PCIRR (-?[\d.]+)/gm)].map((m) => ({ id: m[1], at: Date.UTC(2000 + +m[2], +m[3] - 1, +m[4], +m[5] + 8, +m[6], +(m[7] ?? 0)), total: +m[8] }));
+  return ids.flatMap((id) => {
+    const r = rows.filter((x) => x.id === id && x.total >= 0).sort((a, b) => a.at - b.at), last = r.at(-1);
+    if (!last) return [];
+    let lastRain: number | undefined;
+    r.forEach((x, i) => { if (i && x.total > r[i - 1].total) lastRain = x.at; });
+    // A total that falls means the gauge was reset, so no amount is claimed.
+    return [{ id, at: last.at, total: last.total, lastRain, recentIn: Math.max(0, last.total - r[0].total) }];
+  });
+}
+export const loadGauges = async (product: string, ids: string[]) => parseGauges(await get(`products/types/${product}/latest`), ids);

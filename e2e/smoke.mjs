@@ -1,7 +1,7 @@
 // Drives the built app at phone size against live feeds, then with failures and rain simulated. Usage: node e2e/smoke.mjs <url> <shots dir>
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
-const [, , url, out] = process.argv, b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--no-sandbox'] });
+const [, , url, out] = process.argv, b = await chromium.launch({ executablePath: process.env.CHROME, args: ['--no-sandbox', '--disable-gpu'] });
 fs.mkdirSync(out, { recursive: true }); let bad = 0; const check = (n, ok, x = '') => { console.log(ok ? 'ok  ' : 'FAIL', n, x); if (!ok) bad++; };
 const open = async (o = {}, setup) => { const c = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, ...o }), p = await c.newPage(), errs = []; p.on('pageerror', (e) => errs.push(e.message)); if (setup) await setup(p, c); await p.goto(url); return { c, p, errs }; };
 const tab = (p, t) => p.locator('nav button', { hasText: t }).click(), hero = (p) => p.locator('.hero h2').innerText();

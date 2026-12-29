@@ -1,0 +1,10 @@
+import { course } from '../course/course';
+const f = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { timeZone: course.tz, ...o });
+const T = f({ hour: 'numeric', minute: '2-digit' }), D = f({ weekday: 'short', hour: 'numeric', minute: '2-digit' }), W = f({ weekday: 'long' });
+export const clock = (t: number) => T.format(t).replace(/\s?[AP]M/i, '');
+export const clockAp = (t: number) => T.format(t);
+export const dayClock = (t: number) => D.format(t);
+export const weekday = (t: number) => W.format(t);
+export const age = (t: number | undefined, now: number) => { if (!t) return 'no data'; const m = Math.max(0, Math.round((now - t) / 60_000)); return m < 90 ? m + ' min old' : Math.round(m / 60) + ' h old'; };
+export const compass = (d: number) => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(d / 45) % 8];
+export const windWord = (head?: number, cross?: number) => (head === undefined || cross === undefined ? '' : Math.abs(head) >= Math.abs(cross) ? `${head > 0 ? 'Into' : 'Down'} ${Math.round(Math.abs(head))}` : `Cross ${Math.round(Math.abs(cross))}`);

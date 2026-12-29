@@ -1,0 +1,311 @@
+{
+    "@context": [
+        "https://geojson.org/geojson-ld/geojson-context.jsonld",
+        {
+            "@version": "1.1",
+            "wx": "https://api.weather.gov/ontology#",
+            "@vocab": "https://api.weather.gov/ontology#"
+        }
+    ],
+    "type": "FeatureCollection",
+    "features": [
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ea296da6e03c54f32a44ad2a936d717e9c3f98b7.003.1",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ea296da6e03c54f32a44ad2a936d717e9c3f98b7.003.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.ea296da6e03c54f32a44ad2a936d717e9c3f98b7.003.1",
+                "areaDesc": "Catalina and Santa Barbara Islands; Malibu Coast; Los Angeles County Beaches",
+                "geocode": {
+                    "SAME": [
+                        "006037"
+                    ],
+                    "UGC": [
+                        "CAZ087",
+                        "CAZ362",
+                        "CAZ366"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/CAZ087",
+                    "https://api.weather.gov/zones/forecast/CAZ362",
+                    "https://api.weather.gov/zones/forecast/CAZ366"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.23217e02bf1f8e3fbc904bdcbe3b2af3ff4c2a32.003.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.23217e02bf1f8e3fbc904bdcbe3b2af3ff4c2a32.003.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-28T18:52:00-08:00"
+                    }
+                ],
+                "sent": "2026-12-29T13:07:00-08:00",
+                "effective": "2026-12-29T13:07:00-08:00",
+                "onset": "2026-12-29T13:07:00-08:00",
+                "expires": "2026-12-30T04:00:00-08:00",
+                "ends": "2027-01-02T14:00:00-08:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Minor",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "High Surf Advisory",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Los Angeles/Oxnard CA",
+                "headline": "High Surf Advisory issued December 29 at 1:07PM PST until January 2 at 2:00PM PST by NWS Los Angeles/Oxnard CA",
+                "description": "* WHAT...For the High Surf Advisory, large breaking waves of 5\nto 8 feet, increasing to 9 to 13 feet Friday into Saturday,\nwith dangerous rip currents. For the Coastal Flood Advisory,\nminor coastal flooding expected.\n\n* WHERE...Catalina and Santa Barbara Islands, Malibu Coast and\nLos Angeles County Beaches.\n\n* WHEN...For the High Surf Advisory, until 2 PM PST Saturday.\nFor the Coastal Flood Advisory, from midnight Wednesday night\nto 9 AM PST Saturday.\n\n* IMPACTS...Moderate flooding of sea water is likely over some\nvulnerable low-lying coastal areas, especially around the time\nof high tide, including over beach parking lots, bike paths,\nand harbor walkways. Moderate beach erosion is likely.\nIsolated damage is unlikely but possible. There is an\nincreased risk for ocean drowning. Rip currents can pull\nswimmers and surfers out to sea. Large breaking waves can\ncause injury, wash people off beaches and rocks, and capsize\nsmall boats near shore.\n\n* ADDITIONAL DETAILS...Morning high tides will be around 6.0\nfeet by mid-week and potentially increase to around 7.0 feet\nby Friday and occur between 4 and 630am. There may be a need\nfor a High Surf Warning for the potential of surf up to 15\nfeet around Friday into Saturday as a storm system moves into\nthe region.",
+                "instruction": "Take the necessary actions to protect flood-prone property. Do\nNOT drive around barricades or through water of unknown depth.\n\nRemain out of the water due to dangerous surf conditions, or stay\nnear occupied lifeguard towers. Rock jetties can be deadly in\nsuch conditions, stay off the rocks.",
+                "response": "Avoid",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "CFWLOX"
+                    ],
+                    "WMOidentifier": [
+                        "WHUS46 KLOX 292107"
+                    ],
+                    "NWSheadline": [
+                        "HIGH SURF ADVISORY REMAINS IN EFFECT UNTIL 2 PM PST SATURDAY... ...COASTAL FLOOD ADVISORY REMAINS IN EFFECT FROM MIDNIGHT WEDNESDAY NIGHT TO 9 AM PST SATURDAY"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "VTEC": [
+                        "/O.CON.KLOX.SU.Y.0032.000000T0000Z-270102T2200Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2027-01-02T14:00:00-08:00"
+                    ],
+                    "expiredReferences": [
+                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.b990c4d28c658be4233644614478cda351c22742.003.2,2026-12-28T12:24:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.510cf6900cb600164d9693763c2f25584128f443.004.1,2026-12-27T13:12:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.7137ffca8880fa0d6702e1a42fab55303452336e.005.1,2026-12-27T12:10:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.7137ffca8880fa0d6702e1a42fab55303452336e.003.1,2026-12-27T12:10:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.549c884d6a2c2bad1043753c69bc1081ca28df5e.003.1,2026-12-27T09:04:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.5f7d5bc22b703b1d9145af3c458d50f25b934efa.003.1,2026-12-27T03:30:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.1f3924c007be67623a18a9031029992a414535ab.003.1,2026-12-26T18:48:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.2f4559b6e6f8bc45ff6947fe7f4ca915916ce7c9.003.1,2026-12-26T13:27:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.a578161df34dbe35880e45baa9df2a6a7383feeb.001.2,2026-12-26T11:54:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.173e0fd2b003d2ff6adf2a0b3374b131c3728c46.001.2,2026-12-25T14:16:00-08:00 w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.9ee9fbfb1ed4b7cd141ed0831ea4f6b203959005.001.1,2026-12-25T08:24:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "NWS"
+                    ],
+                    "NationalWeatherService": [
+                        "SUY"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ea296da6e03c54f32a44ad2a936d717e9c3f98b7.003.2",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.ea296da6e03c54f32a44ad2a936d717e9c3f98b7.003.2",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.ea296da6e03c54f32a44ad2a936d717e9c3f98b7.003.2",
+                "areaDesc": "Catalina and Santa Barbara Islands; Malibu Coast; Los Angeles County Beaches",
+                "geocode": {
+                    "SAME": [
+                        "006037"
+                    ],
+                    "UGC": [
+                        "CAZ087",
+                        "CAZ362",
+                        "CAZ366"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/CAZ087",
+                    "https://api.weather.gov/zones/forecast/CAZ362",
+                    "https://api.weather.gov/zones/forecast/CAZ366"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.23217e02bf1f8e3fbc904bdcbe3b2af3ff4c2a32.003.2",
+                        "identifier": "urn:oid:2.49.0.1.840.0.23217e02bf1f8e3fbc904bdcbe3b2af3ff4c2a32.003.2",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-28T18:52:00-08:00"
+                    }
+                ],
+                "sent": "2026-12-29T13:07:00-08:00",
+                "effective": "2026-12-29T13:07:00-08:00",
+                "onset": "2026-12-31T00:00:00-08:00",
+                "expires": "2026-12-30T04:00:00-08:00",
+                "ends": "2027-01-02T09:00:00-08:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Minor",
+                "certainty": "Likely",
+                "urgency": "Expected",
+                "event": "Coastal Flood Advisory",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Los Angeles/Oxnard CA",
+                "headline": "Coastal Flood Advisory issued December 29 at 1:07PM PST until January 2 at 9:00AM PST by NWS Los Angeles/Oxnard CA",
+                "description": "* WHAT...For the High Surf Advisory, large breaking waves of 5\nto 8 feet, increasing to 9 to 13 feet Friday into Saturday,\nwith dangerous rip currents. For the Coastal Flood Advisory,\nminor coastal flooding expected.\n\n* WHERE...Catalina and Santa Barbara Islands, Malibu Coast and\nLos Angeles County Beaches.\n\n* WHEN...For the High Surf Advisory, until 2 PM PST Saturday.\nFor the Coastal Flood Advisory, from midnight Wednesday night\nto 9 AM PST Saturday.\n\n* IMPACTS...Moderate flooding of sea water is likely over some\nvulnerable low-lying coastal areas, especially around the time\nof high tide, including over beach parking lots, bike paths,\nand harbor walkways. Moderate beach erosion is likely.\nIsolated damage is unlikely but possible. There is an\nincreased risk for ocean drowning. Rip currents can pull\nswimmers and surfers out to sea. Large breaking waves can\ncause injury, wash people off beaches and rocks, and capsize\nsmall boats near shore.\n\n* ADDITIONAL DETAILS...Morning high tides will be around 6.0\nfeet by mid-week and potentially increase to around 7.0 feet\nby Friday and occur between 4 and 630am. There may be a need\nfor a High Surf Warning for the potential of surf up to 15\nfeet around Friday into Saturday as a storm system moves into\nthe region.",
+                "instruction": "Take the necessary actions to protect flood-prone property. Do\nNOT drive around barricades or through water of unknown depth.\n\nRemain out of the water due to dangerous surf conditions, or stay\nnear occupied lifeguard towers. Rock jetties can be deadly in\nsuch conditions, stay off the rocks.",
+                "response": "Monitor",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "CFWLOX"
+                    ],
+                    "WMOidentifier": [
+                        "WHUS46 KLOX 292107"
+                    ],
+                    "NWSheadline": [
+                        "HIGH SURF ADVISORY REMAINS IN EFFECT UNTIL 2 PM PST SATURDAY... ...COASTAL FLOOD ADVISORY REMAINS IN EFFECT FROM MIDNIGHT WEDNESDAY NIGHT TO 9 AM PST SATURDAY"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "VTEC": [
+                        "/O.CON.KLOX.CF.Y.0023.261231T0800Z-270102T1700Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2027-01-02T09:00:00-08:00"
+                    ],
+                    "expiredReferences": [
+                        "w-nws.webmaster@noaa.gov,urn:oid:2.49.0.1.840.0.b990c4d28c658be4233644614478cda351c22742.003.1,2026-12-28T12:24:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "NWS"
+                    ],
+                    "NationalWeatherService": [
+                        "CFY"
+                    ]
+                }
+            }
+        },
+        {
+            "id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f3ce7567d1b0ee0d334e2d97155b43cd992d7760.002.1",
+            "type": "Feature",
+            "geometry": null,
+            "properties": {
+                "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.f3ce7567d1b0ee0d334e2d97155b43cd992d7760.002.1",
+                "@type": "wx:Alert",
+                "id": "urn:oid:2.49.0.1.840.0.f3ce7567d1b0ee0d334e2d97155b43cd992d7760.002.1",
+                "areaDesc": "Catalina and Santa Barbara Islands; Santa Clarita Valley; Malibu Coast; Los Angeles County Beaches; Palos Verdes Hills; Los Angeles County Inland Coast including Downtown Los Angeles; Eastern Santa Monica Mountains Recreational Area; Western San Fernando Valley; Eastern San Fernando Valley; Interstate 5 Corridor; Western San Gabriel Mountains and Highway 14 Corridor; Eastern San Gabriel Mountains; Western Antelope Valley Foothills; Eastern Antelope Valley Foothills; Antelope Valley; Los Angeles County San Gabriel Valley",
+                "geocode": {
+                    "SAME": [
+                        "006037"
+                    ],
+                    "UGC": [
+                        "CAZ087",
+                        "CAZ088",
+                        "CAZ362",
+                        "CAZ366",
+                        "CAZ367",
+                        "CAZ368",
+                        "CAZ370",
+                        "CAZ372",
+                        "CAZ373",
+                        "CAZ378",
+                        "CAZ379",
+                        "CAZ380",
+                        "CAZ381",
+                        "CAZ382",
+                        "CAZ383",
+                        "CAZ548"
+                    ]
+                },
+                "affectedZones": [
+                    "https://api.weather.gov/zones/forecast/CAZ087",
+                    "https://api.weather.gov/zones/forecast/CAZ088",
+                    "https://api.weather.gov/zones/forecast/CAZ362",
+                    "https://api.weather.gov/zones/forecast/CAZ366",
+                    "https://api.weather.gov/zones/forecast/CAZ367",
+                    "https://api.weather.gov/zones/forecast/CAZ368",
+                    "https://api.weather.gov/zones/forecast/CAZ370",
+                    "https://api.weather.gov/zones/forecast/CAZ372",
+                    "https://api.weather.gov/zones/forecast/CAZ373",
+                    "https://api.weather.gov/zones/forecast/CAZ378",
+                    "https://api.weather.gov/zones/forecast/CAZ379",
+                    "https://api.weather.gov/zones/forecast/CAZ380",
+                    "https://api.weather.gov/zones/forecast/CAZ381",
+                    "https://api.weather.gov/zones/forecast/CAZ382",
+                    "https://api.weather.gov/zones/forecast/CAZ383",
+                    "https://api.weather.gov/zones/forecast/CAZ548"
+                ],
+                "references": [
+                    {
+                        "@id": "https://api.weather.gov/alerts/urn:oid:2.49.0.1.840.0.15a52568f6677f0a0eb75ed52426b44ca733e288.002.1",
+                        "identifier": "urn:oid:2.49.0.1.840.0.15a52568f6677f0a0eb75ed52426b44ca733e288.002.1",
+                        "sender": "w-nws.webmaster@noaa.gov",
+                        "sent": "2026-12-28T11:15:00-08:00"
+                    }
+                ],
+                "sent": "2026-12-28T19:06:00-08:00",
+                "effective": "2026-12-28T19:06:00-08:00",
+                "onset": "2026-12-30T22:00:00-08:00",
+                "expires": "2026-12-29T15:00:00-08:00",
+                "ends": "2027-01-02T04:00:00-08:00",
+                "status": "Actual",
+                "messageType": "Update",
+                "category": "Met",
+                "severity": "Severe",
+                "certainty": "Possible",
+                "urgency": "Future",
+                "event": "Flood Watch",
+                "sender": "w-nws.webmaster@noaa.gov",
+                "senderName": "NWS Los Angeles/Oxnard CA",
+                "headline": "Flood Watch issued December 28 at 7:06PM PST until January 2 at 4:00AM PST by NWS Los Angeles/Oxnard CA",
+                "description": "* WHAT...Flash flooding caused by excessive rainfall continues to be\npossible.\n\n* WHERE...Los Angeles County in southwest California\n\n* WHEN...From Wednesday evening through late Friday night.\n\n* IMPACTS...Excessive runoff may result in flooding of rivers,\ncreeks, streams, and other low-lying and flood-prone locations\nincluding area roadways. Travel delays including roadway closures\nare possible. Swift water rescues will likely increase including in\nnormally dry river or creek beds. There is also an increased risk\nfor significant mud and debris flows, mudslides, and landslides\nincluding near recent burn scars.\n\n* ADDITIONAL DETAILS...\n- Periods of very heavy rain is expected with rainfall rates\npeaking 1-2 inches per hour in favored south facing slopes and in\nthunderstorms. Rainfall totals of 3-8 inches will be common with\nup to 8-16 across south facing slopes and foothills.\n- http://www.weather.gov/safety/flood",
+                "instruction": "You should monitor later forecasts and be prepared to take action\nshould Flash Flood Warnings be issued.",
+                "response": "Prepare",
+                "note": null,
+                "parameters": {
+                    "AWIPSidentifier": [
+                        "FFALOX"
+                    ],
+                    "WMOidentifier": [
+                        "WGUS66 KLOX 290306"
+                    ],
+                    "NWSheadline": [
+                        "FLOOD WATCH REMAINS IN EFFECT FROM WEDNESDAY EVENING THROUGH LATE FRIDAY NIGHT"
+                    ],
+                    "BLOCKCHANNEL": [
+                        "EAS",
+                        "NWEM",
+                        "CMAS"
+                    ],
+                    "EAS-ORG": [
+                        "WXR"
+                    ],
+                    "VTEC": [
+                        "/O.CON.KLOX.FA.A.0006.261231T0600Z-270102T1200Z/"
+                    ],
+                    "eventEndingTime": [
+                        "2027-01-02T04:00:00-08:00"
+                    ]
+                },
+                "scope": "Public",
+                "code": "IPAWSv1.0",
+                "language": "en-US",
+                "web": "http://www.weather.gov",
+                "eventCode": {
+                    "SAME": [
+                        "FFA"
+                    ],
+                    "NationalWeatherService": [
+                        "FAA"
+                    ]
+                }
+            }
+        }
+    ],
+    "title": "Current watches, warnings, and advisories for 33.729 N, 118.345 W",
+    "updated": "2026-12-29T23:10:18+00:00"
+}

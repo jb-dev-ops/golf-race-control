@@ -26,5 +26,11 @@ const mid = (async () => {
 })();
 const offline = (async () => { const { p, c } = await open(); await p.waitForTimeout(6000); await c.setOffline(true); await p.reload().catch(() => {}); await p.waitForTimeout(1000); check('opens offline with saved forecast', (await p.locator('.row').count()) === 18 && (await hero(p)) !== 'No forecast'); })();
 const small = (async () => { const { p } = await open({ viewport: { width: 320, height: 640 } }); await p.waitForTimeout(3000); const over = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth); check('320 px fits', over <= 0, over || ''); await p.screenshot({ path: out + '/8-small.png', fullPage: true }); })();
-for (const r of await Promise.allSettled([live, down, mid, offline, small])) if (r.status === 'rejected') check('run', false, r.reason.message);
+// Replays a real storm from the radar archive: 1 January 2026, with a shower tracked 14 minutes out.
+const storm = (async () => {
+  const t = new Date('2026-01-01T09:40:00Z'), { p, errs } = await open({}, async (p) => { await p.clock.install({ time: new Date(+t + 4 * 60e3) }); await p.addInitScript((m) => localStorage.setItem('round', JSON.stringify({ teeMin: m, paceMin: 255 })), (((t.getUTCHours() + 16) % 24) * 60 + t.getUTCMinutes() + 1410) % 1440); });
+  await p.waitForFunction(() => /Rain (within|in) /.test(document.querySelector('.hero h2')?.textContent ?? ''), null, { timeout: 25000 }).catch(() => {});
+  check('past storm gives a countdown', /^Rain (within|in) .*min$/.test(await hero(p)), await hero(p)); await p.screenshot({ path: out + '/9-storm.png' }); await tab(p, 'Radar'); await p.waitForTimeout(4000); check('rain track text', /Expected between/.test(await p.locator('.track').innerText()), (await p.locator('.track p').innerText())); await p.screenshot({ path: out + '/10-storm-radar.png' }); check('no storm errors', !errs.length, errs.join(';'));
+})();
+for (const r of await Promise.allSettled([live, down, mid, offline, small, storm])) if (r.status === 'rejected') check('run', false, r.reason.message);
 await b.close(); process.exit(bad ? 1 : 0);

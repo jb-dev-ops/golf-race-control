@@ -1,18 +1,19 @@
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { course } from '../course/course';
 import { buildSlots, MIN, nextTee, type Fix } from '../course/schedule';
-import { cellOf, rateAt, type RainGrid } from '../radar/grib2';
+import { rateAt, type RainGrid } from '../radar/grib2';
 import { listRadar } from '../radar/list';
-import { loadGrid as loadRadar } from '../radar/client';
+import { findMotion, loadGrid as loadRadar } from '../radar/client';
+import { GAP_MIN, type Motion } from '../radar/approach';
 import { loadAlerts, loadGauges, loadGrid, loadObs, type Alert, type Gauge, type Grid, type Obs } from '../forecast/nws';
 import { loadModels, type ModelSeries } from '../forecast/openmeteo';
 export type Feed = { name: string; use: string; at?: number; checked?: number; error?: string; amberMin: number };
 export type Settings = { teeMin: number; paceMin: number };
-export type Data = { models: ModelSeries[]; modelsAt?: number; grid?: Grid; gridAt?: number; alerts: Alert[]; alertsAt?: number; obs: Obs[]; gauges: Gauge[]; gaugesAt?: number; frames: RainGrid[]; decodeMs?: number; errors: Record<string, string> };
+export type Data = { models: ModelSeries[]; modelsAt?: number; grid?: Grid; gridAt?: number; alerts: Alert[]; alertsAt?: number; obs: Obs[]; gauges: Gauge[]; gaugesAt?: number; frames: RainGrid[]; track?: { at: number; motion?: Motion }; decodeMs?: number; errors: Record<string, string> };
 const read = <T,>(k: string, d: T): T => { try { return { ...d, ...JSON.parse(localStorage.getItem(k) ?? '{}') }; } catch { return d; } };
 const write = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* private mode */ } };
-const c = cellOf(course.lon, course.lat);
-export const BOX = { row0: c.row - 120, row1: c.row + 90, col0: c.col - 150, col1: c.col + 110 };
+// The same area the storm-motion method was scored on. Changing it changes the accuracy.
+export const BOX = { row0: 1990, row1: 2250, col0: 1020, col1: 1310 };
 const LOOP_MIN = 60, LOOP_STEP = 10 * MIN;
 export function useNow(ms: number) { const [n, set] = useState(Date.now()); useEffect(() => { const f = () => set(Date.now()), t = setInterval(f, ms); document.addEventListener('visibilitychange', f); return () => { clearInterval(t); document.removeEventListener('visibilitychange', f); }; }, []); return n; }
 export function useSettings() {
@@ -46,6 +47,8 @@ export function useData() {
         let ms: number | undefined;
         const add = async (url: string) => { const r = await loadRadar(url, BOX); ms = r.ms; frames = [...frames.filter((f) => f.validAt > last.validAt - (LOOP_MIN + 5) * MIN && f.validAt !== r.grid.validAt), r.grid].sort((a, b) => a.validAt - b.validAt); };
         if (!frames.some((f) => f.validAt === last.validAt)) { await add(last.url); put({ frames, decodeMs: ms }); }
+        const before = files.find((f) => f.validAt === last.validAt - GAP_MIN * MIN), at = (t: number) => frames.find((f) => f.validAt === t);
+        if (before) { if (!at(before.validAt)) await add(before.url).catch(() => {}); const a = at(before.validAt), b = at(last.validAt); if (a && b) put({ frames, track: { at: b.validAt, motion: await findMotion(a, b) } }); }
         for (const f of files.filter((x) => x.validAt % LOOP_STEP === 0 && x !== last).reverse()) { if (!live || document.hidden) break; if (frames.some((g) => g.validAt === f.validAt)) continue; await add(f.url).catch(() => {}); put({ frames }); }
         return { frames };
       });
